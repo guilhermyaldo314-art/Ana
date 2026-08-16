@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Para Ana 🤨</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #17151f, #30213d, #17151f);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 25px;
+      padding: 30px 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    .emoji {
+      font-size: 55px;
+      margin-bottom: 10px;
+      animation: flutuar 2s infinite ease-in-out;
+    }
+
+    @keyframes flutuar {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .sub {
+      color: #d8d0df;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .loading {
+      background: rgba(0,0,0,0.25);
+      border-radius: 15px;
+      padding: 15px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .loading p {
+      font-size: 13px;
+      color: #bbb;
+      margin-bottom: 8px;
+    }
+
+    .bar {
+      width: 100%;
+      height: 10px;
+      background: #17131c;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      width: 100%;
+      background: white;
+      border-radius: 20px;
+      animation: carregar 2s ease;
+    }
+
+    @keyframes carregar {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    .diagnostico {
+      text-align: left;
+      margin: 20px 0;
+      line-height: 2;
+      color: #eee;
+    }
+
+    .diagnostico span {
+      color: #b9ffb9;
+    }
+
+    button {
+      border: none;
+      border-radius: 15px;
+      padding: 14px 22px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      margin: 6px;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .principal {
+      background: white;
+      color: #201927;
+    }
+
+    .nao {
+      background: #3b3045;
+      color: white;
+    }
+
+    #mensagem {
+      display: none;
+      margin-top: 22px;
+      padding: 18px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 18px;
+      line-height: 1.6;
+      animation: aparecer 0.4s ease;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .contador {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #999;
+    }
+
+    .rodape {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #8f8795;
+    }
+
+    .coracao {
+      position: fixed;
+      pointer-events: none;
+      animation: subir 3s linear forwards;
+      font-size: 20px;
+    }
+
+    @keyframes subir {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="card">
+
+      <div class="emoji">🤨</div>
+
+      <h1>Oi, Ana.</h1>
+
+      <p class="sub">
+        Eu não tinha absolutamente nada pra fazer...
+        <br>
+        então fiz isso.
+      </p>
+
+      <div class="loading">
+        <p>Inicializando Ana.exe...</p>
+
+        <div class="bar">
+          <div class="progress"></div>
+        </div>
+      </div>
+
+      <div class="diagnostico">
+        <p>Bonita demais: <span>✓</span></p>
+        <p>Tímida demais: <span>✓</span></p>
+        <p>Provavelmente confusa com esse site: <span>✓</span></p>
+        <p>Motivo para isso existir: <span>ERRO 404</span></p>
+      </div>
+
+      <button class="principal" onclick="mostrarMensagem()">
+        Descobrir o motivo 👀
+      </button>
+
+      <button class="nao" onclick="naoClique()">
+        NÃO CLIQUE
+      </button>
+
+      <div id="mensagem"></div>
+
+      <div class="contador">
+        Cliques inúteis: <strong id="contador">0</strong>
+      </div>
+
+      <div class="rodape">
+        Este site não possui nenhuma finalidade importante.
+        <br>
+        Foi feito porque sim. 🤷‍♂️
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    let cliques = 0;
+
+    function atualizarContador() {
+      cliques++;
+      document.getElementById("contador").innerText = cliques;
+    }
+
+    function mostrarMensagem() {
+
+      atualizarContador();
+
+      const mensagem = document.getElementById("mensagem");
+
+      mensagem.style.display = "block";
+
+      mensagem.innerHTML = `
+        <strong>Resultado da investigação:</strong>
+        <br><br>
+        Não existe motivo.
+        <br><br>
+        Eu simplesmente pensei:
+        <br>
+        <em>"Vou fazer um site pra Ana."</em>
+        <br><br>
+        E aparentemente eu não pensei duas vezes. KKKKK
+      `;
+
+      criarCoracoes();
+    }
+
+    function naoClique() {
+
+      atualizarContador();
+
+      const mensagem = document.getElementById("mensagem");
+
+      mensagem.style.display = "block";
+
+      mensagem.innerHTML = `
+        <strong>Você clicou.</strong>
+        <br><br>
+        Eu literalmente coloquei "NÃO CLIQUE".
+        <br><br>
+        E você clicou. 🤨
+        <br><br>
+        Confesso que eu esperava isso.
+      `;
+
+      criarCoracoes();
+    }
+
+    function criarCoracoes() {
+
+      for (let i = 0; i < 8; i++) {
+
+        const coracao = document.createElement("div");
+
+        coracao.className = "coracao";
+        coracao.innerHTML = Math.random() > 0.5 ? "❤️" : "✨";
+
+        coracao.style.left = Math.random() * 100 + "vw";
+        coracao.style.bottom = "-20px";
+        coracao.style.animationDuration =
+          (2 + Math.random() * 2) + "s";
+
+        document.body.appendChild(coracao);
+
+        setTimeout(() => {
+          coracao.remove();
+        }, 4000);
+      }
+    }
+
+  </script>
+
+</body>
+</html>
